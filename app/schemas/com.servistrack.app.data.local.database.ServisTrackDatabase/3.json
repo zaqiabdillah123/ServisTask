@@ -1,0 +1,519 @@
+{
+  "formatVersion": 1,
+  "database": {
+    "version": 3,
+    "identityHash": "70c91eb8efc1fb08a3812e7385251d4d",
+    "entities": [
+      {
+        "tableName": "pengguna",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `nama` TEXT NOT NULL, `email` TEXT NOT NULL, `passwordHash` TEXT NOT NULL, `nomorTelepon` TEXT NOT NULL, `role` TEXT NOT NULL, `createdAt` INTEGER NOT NULL, `nomorWhatsApp` TEXT, `fotoProfil` TEXT, `kategoriKeahlian` TEXT, `pengalamanKerja` TEXT, `sertifikatKeahlian` TEXT, `areaJangkauan` TEXT, `alamatToko` TEXT, `kab` TEXT, `kec` TEXT, `latitude` REAL, `longitude` REAL, `aktif` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nama",
+            "columnName": "nama",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "email",
+            "columnName": "email",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "passwordHash",
+            "columnName": "passwordHash",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomorTelepon",
+            "columnName": "nomorTelepon",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "role",
+            "columnName": "role",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "createdAt",
+            "columnName": "createdAt",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomorWhatsApp",
+            "columnName": "nomorWhatsApp",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "fotoProfil",
+            "columnName": "fotoProfil",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "kategoriKeahlian",
+            "columnName": "kategoriKeahlian",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "pengalamanKerja",
+            "columnName": "pengalamanKerja",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "sertifikatKeahlian",
+            "columnName": "sertifikatKeahlian",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "areaJangkauan",
+            "columnName": "areaJangkauan",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "alamatToko",
+            "columnName": "alamatToko",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "kab",
+            "columnName": "kab",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "kec",
+            "columnName": "kec",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "latitude",
+            "columnName": "latitude",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "longitude",
+            "columnName": "longitude",
+            "affinity": "REAL"
+          },
+          {
+            "fieldPath": "aktif",
+            "columnName": "aktif",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_pengguna_email",
+            "unique": true,
+            "columnNames": [
+              "email"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_pengguna_email` ON `${TABLE_NAME}` (`email`)"
+          }
+        ]
+      },
+      {
+        "tableName": "tempat_servis",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `namaTempat` TEXT NOT NULL, `alamat` TEXT NOT NULL, `deskripsi` TEXT NOT NULL, `nomorTelepon` TEXT NOT NULL, `statusAktif` INTEGER NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaTempat",
+            "columnName": "namaTempat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "alamat",
+            "columnName": "alamat",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deskripsi",
+            "columnName": "deskripsi",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "nomorTelepon",
+            "columnName": "nomorTelepon",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "statusAktif",
+            "columnName": "statusAktif",
+            "affinity": "INTEGER",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "barang",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `namaBarang` TEXT NOT NULL, `merek` TEXT NOT NULL, `model` TEXT NOT NULL, `kategori` TEXT NOT NULL)",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "namaBarang",
+            "columnName": "namaBarang",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "merek",
+            "columnName": "merek",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "model",
+            "columnName": "model",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "kategori",
+            "columnName": "kategori",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        }
+      },
+      {
+        "tableName": "pesanan_servis",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `penggunaId` INTEGER NOT NULL, `tempatServisId` INTEGER NOT NULL, `barangId` INTEGER NOT NULL, `deskripsiKerusakan` TEXT NOT NULL, `fotoPath` TEXT, `estimasiBiaya` INTEGER, `catatanTeknisi` TEXT, `status` TEXT NOT NULL, `tanggalPengajuan` INTEGER NOT NULL, `tanggalSelesai` INTEGER, FOREIGN KEY(`penggunaId`) REFERENCES `pengguna`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`tempatServisId`) REFERENCES `tempat_servis`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT , FOREIGN KEY(`barangId`) REFERENCES `barang`(`id`) ON UPDATE NO ACTION ON DELETE RESTRICT )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "penggunaId",
+            "columnName": "penggunaId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tempatServisId",
+            "columnName": "tempatServisId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "barangId",
+            "columnName": "barangId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "deskripsiKerusakan",
+            "columnName": "deskripsiKerusakan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "fotoPath",
+            "columnName": "fotoPath",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "estimasiBiaya",
+            "columnName": "estimasiBiaya",
+            "affinity": "INTEGER"
+          },
+          {
+            "fieldPath": "catatanTeknisi",
+            "columnName": "catatanTeknisi",
+            "affinity": "TEXT"
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tanggalPengajuan",
+            "columnName": "tanggalPengajuan",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tanggalSelesai",
+            "columnName": "tanggalSelesai",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_pesanan_servis_penggunaId",
+            "unique": false,
+            "columnNames": [
+              "penggunaId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pesanan_servis_penggunaId` ON `${TABLE_NAME}` (`penggunaId`)"
+          },
+          {
+            "name": "index_pesanan_servis_tempatServisId",
+            "unique": false,
+            "columnNames": [
+              "tempatServisId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pesanan_servis_tempatServisId` ON `${TABLE_NAME}` (`tempatServisId`)"
+          },
+          {
+            "name": "index_pesanan_servis_barangId",
+            "unique": false,
+            "columnNames": [
+              "barangId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pesanan_servis_barangId` ON `${TABLE_NAME}` (`barangId`)"
+          },
+          {
+            "name": "index_pesanan_servis_status",
+            "unique": false,
+            "columnNames": [
+              "status"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_pesanan_servis_status` ON `${TABLE_NAME}` (`status`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "pengguna",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "penggunaId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "tempat_servis",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "tempatServisId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          },
+          {
+            "table": "barang",
+            "onDelete": "RESTRICT",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "barangId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "riwayat_status",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `pesananId` INTEGER NOT NULL, `status` TEXT NOT NULL, `keterangan` TEXT NOT NULL, `waktuPerubahan` INTEGER NOT NULL, `diubahOleh` TEXT NOT NULL, FOREIGN KEY(`pesananId`) REFERENCES `pesanan_servis`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pesananId",
+            "columnName": "pesananId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "status",
+            "columnName": "status",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "keterangan",
+            "columnName": "keterangan",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "waktuPerubahan",
+            "columnName": "waktuPerubahan",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "diubahOleh",
+            "columnName": "diubahOleh",
+            "affinity": "TEXT",
+            "notNull": true
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_riwayat_status_pesananId",
+            "unique": false,
+            "columnNames": [
+              "pesananId"
+            ],
+            "orders": [],
+            "createSql": "CREATE INDEX IF NOT EXISTS `index_riwayat_status_pesananId` ON `${TABLE_NAME}` (`pesananId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "pesanan_servis",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "pesananId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      },
+      {
+        "tableName": "pembayaran",
+        "createSql": "CREATE TABLE IF NOT EXISTS `${TABLE_NAME}` (`id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL, `pesananId` INTEGER NOT NULL, `jumlah` INTEGER NOT NULL, `metodePembayaran` TEXT NOT NULL, `statusPembayaran` TEXT NOT NULL, `tanggalPembayaran` INTEGER, FOREIGN KEY(`pesananId`) REFERENCES `pesanan_servis`(`id`) ON UPDATE NO ACTION ON DELETE CASCADE )",
+        "fields": [
+          {
+            "fieldPath": "id",
+            "columnName": "id",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "pesananId",
+            "columnName": "pesananId",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "jumlah",
+            "columnName": "jumlah",
+            "affinity": "INTEGER",
+            "notNull": true
+          },
+          {
+            "fieldPath": "metodePembayaran",
+            "columnName": "metodePembayaran",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "statusPembayaran",
+            "columnName": "statusPembayaran",
+            "affinity": "TEXT",
+            "notNull": true
+          },
+          {
+            "fieldPath": "tanggalPembayaran",
+            "columnName": "tanggalPembayaran",
+            "affinity": "INTEGER"
+          }
+        ],
+        "primaryKey": {
+          "autoGenerate": true,
+          "columnNames": [
+            "id"
+          ]
+        },
+        "indices": [
+          {
+            "name": "index_pembayaran_pesananId",
+            "unique": true,
+            "columnNames": [
+              "pesananId"
+            ],
+            "orders": [],
+            "createSql": "CREATE UNIQUE INDEX IF NOT EXISTS `index_pembayaran_pesananId` ON `${TABLE_NAME}` (`pesananId`)"
+          }
+        ],
+        "foreignKeys": [
+          {
+            "table": "pesanan_servis",
+            "onDelete": "CASCADE",
+            "onUpdate": "NO ACTION",
+            "columns": [
+              "pesananId"
+            ],
+            "referencedColumns": [
+              "id"
+            ]
+          }
+        ]
+      }
+    ],
+    "setupQueries": [
+      "CREATE TABLE IF NOT EXISTS room_master_table (id INTEGER PRIMARY KEY,identity_hash TEXT)",
+      "INSERT OR REPLACE INTO room_master_table (id,identity_hash) VALUES(42, '70c91eb8efc1fb08a3812e7385251d4d')"
+    ]
+  }
+}

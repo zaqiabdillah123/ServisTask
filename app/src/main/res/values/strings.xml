@@ -1,0 +1,23 @@
+<resources>
+    <string name="app_name">ServisTrack</string>
+
+    <!-- Google Sign-In Configuration -->
+    <!-- 
+        1. Buka Firebase Console → Project Settings → General → Your apps → Android app
+        2. Copy "Web client ID" (bukan Android client ID) - format: xxxxxxxxxx-xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx.apps.googleusercontent.com
+        3. Atau buat OAuth 2.0 Client ID di Google Cloud Console → APIs & Services → Credentials
+        4. Pilih "Web application", tambah authorized redirect URI jika perlu
+    -->
+    <string name="google_web_client_id" translatable="false">YOUR_GOOGLE_WEB_CLIENT_ID_HERE</string>
+
+    <!-- Facebook Login Configuration -->
+    <!-- 
+        1. Buka Facebook Developers → My Apps → Your App → Settings → Basic
+        2. Copy "App ID" dan "Client Token"
+        3. Di bagian "Android", tambah Package Name: com.servistrack.app
+        4. Tambah Key Hash (dapat dari logcat saat jalankan app pertama kali)
+    -->
+    <string name="facebook_app_id" translatable="false">YOUR_FACEBOOK_APP_ID_HERE</string>
+    <string name="facebook_client_token" translatable="false">YOUR_FACEBOOK_CLIENT_TOKEN_HERE</string>
+    <string name="fb_login_protocol_scheme" translatable="false">fbYOUR_FACEBOOK_APP_ID_HERE</string>
+</resources>
